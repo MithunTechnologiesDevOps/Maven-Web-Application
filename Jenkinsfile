@@ -57,5 +57,17 @@ pipeline
                 sh 'docker rmi -f mithuntechnologies/login-service:${buildNumber}'
             }
         }
+
+        stage('Deploy Micro Service to Deployment Server')
+        {
+            steps()
+            {
+                sshagent(credentials: ['DeploymentServer_SSH'])
+                {
+                    sh "ssh -o StrictHostKeyChecking=no ubuntu@15.206.149.9 docker rm -f maven-container || true"
+                    sh "ssh -o StrictHostKeyChecking=no ubuntu@15.206.149.9 docker run -d --name maven-container -p 8080:8080 mithuntechnologies/login-service:${buildNumber}"
+                }
+            }
+        }
     }
 }
