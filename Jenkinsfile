@@ -58,7 +58,7 @@ pipeline
             }
         }
 
-        stage('Deploy Micro Service to Deployment Server')
+        stage('Deploy Micro Service to Deployment Server Tomcat')
         {
             steps()
             {
