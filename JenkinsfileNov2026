@@ -10,6 +10,7 @@ stage('Build'){
 sh "${mavenHome}/bin/mvn clean package"
 }
 
+/*
 stage('ExecuteSonarQubeReport'){
 sh "${mavenHome}/bin/mvn clean sonar:sonar"
 }
@@ -23,5 +24,6 @@ sshagent(credentials: ['25634ecd-bad5-4adc-a0d5-fab773505c3d'], executable: '') 
 sh "scp -o StrictHostKeyChecking=no target/maven-web-application.war ec2-user@172.31.10.126:/opt/tomcat/webapps/"   
 }
 }
-
+*/
+  
 }
