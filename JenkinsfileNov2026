@@ -1,5 +1,11 @@
 node{
 
+echo "Build Number is: ${env.BUILD_NUMBER}"
+echo "Job name is: ${env.JOB_NAME}"
+echo "Node name is: ${env.NODE_NAME}"
+echo "Jenkins URL is: ${env.JENKINS_URL}"
+
+
 def mavenHome = tool name: 'maven3.10.1'
 
 stage('CheckOutCode'){
